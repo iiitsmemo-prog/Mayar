@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كم تكلفنا ساعة شمس؟</title>
+<meta name="claude:search" content="صفحة تفاعلية عن كاسرة شمس بشفرات أفقية لشباك شرقي في بريدة. يغيّر الزائر عمق الشفرة والشهر والساعة ويشوف نسبة تظليل الزجاج في مقطع جانبي وجدول ساعات. محاكي ظل.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e8;--card:#fff;--ink:#27211a;--mut:#746a5c;--acc:#8c7452;--sun:#f2d14a;--sh:#31506e;--line:#e6dccb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--card:#201c18;--ink:#f4efe6;--mut:#aba08f;--acc:#d9c3a0;--sh:#7fa6cc;--line:#3a342b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141210;--card:#201c18;--ink:#f4efe6;--mut:#aba08f;--acc:#d9c3a0;--sh:#7fa6cc;--line:#3a342b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}
+main{max-width:680px;margin:auto;padding:24px 16px}
+header{padding:20px 4px}
+.stat{font-size:6rem;font-weight:700;line-height:1;color:var(--acc);letter-spacing:-2px}
+h1{font-size:1.75rem;line-height:1.4;margin:12px 0}
+h2{font-size:1.15rem;margin:0 0 8px}
+section{background:var(--card);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 8px 30px #0001}
+label{display:block;margin-top:14px}
+input{width:100%;accent-color:var(--acc)}
+svg{width:100%;height:auto;direction:ltr}
+.big{font-size:2.6rem;font-weight:700;text-align:center}
+.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;font-size:.9rem;padding:8px 16px;margin:4px 0 4px 6px;border-radius:30px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+table{width:100%;border-collapse:separate;border-spacing:4px;text-align:center;font-size:.85rem}
+td{padding:8px 2px;border-radius:10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="stat">54%</div>
+<h1>أكثر من نص ألمنيوم الشفرات موجود عشان ساعة وحدة</h1>
+<p class="mut">شباك شرقي في بريدة. التظليل الكامل من 8 إلى 11 يكفيه عمق 0.60 م، لكن ساعة 7 الصبح ترفعه إلى 1.30 م.</p>
+</header>
+
+<section>
+<h2>جرّب بنفسك</h2>
+<button data-d="0.6">النسخة الأخف 0.60 م</button><button data-d="1.3">تصميم المشروع 1.30 م</button>
+<label>عمق الشفرة: <b id="dv"></b><input id="d" type="range" min="0.2" max="1.3" step="0.05" value="1.3"></label>
+<label>الساعة: <b id="hv"></b><input id="h" type="range" min="7" max="11" step="0.25" value="7"></label>
+<label>الشهر: <b id="mv"></b><input id="m" type="range" min="0" max="4" step="1" value="0"></label>
+<canvas id="hs" style="width:100%;touch-action:none;border-radius:10px;margin-top:10px"></canvas><div id="fb"></div>
+<div class="mut">اسحبي بإصبعك عشان تلفين حول البيت.</div>
+<button data-v="h">البيت كامل</button><button data-v="t">قربي على المثلثات</button>
+<label>تقريب<input id="z" type="range" min="2" max="19" step="0.5" value="7"></label>
+<div>لون الكاسرة: <button onclick="setColor(0xfaf6ee)">أبيض</button><button onclick="setColor(0xd8c3a0)">بيج</button><button onclick="setColor(0xa8906c)">بيج غامق</button></div>
+<div class="big" id="pc"></div>
+<div class="mut" style="text-align:center">من الزجاج في الظل · <span id="al"></span></div>
+<svg id="s" viewBox="0 0 300 250" role="img" aria-label="مقطع جانبي للشباك والشفرات وأشعة الشمس"></svg>
+<div class="mut">مقطع جانبي: الشمس من اليمين (الشرق). الأصفر على الزجاج شمس، والأزرق ظل.</div>
+</section>
+
+<section>
+<h2>كل الساعات مرة وحدة</h2>
+<table id="t"></table>
+<p class="mut">نسبة الزجاج المظلل في يوم 21 من كل شهر.</p>
+</section>
+
+<section>
+<h2>وش نكسب ووش نخسر؟</h2>
+<p><b>ساعة 7 تكلفنا:</b> عمق الشفرة من 0.60 م إلى 1.30 م، يعني أكثر من نص ألمنيوم الشفرات (54%).</p>
+<p><b>نكسب:</b> شفرة 0.60 م بدل 1.30 م، يعني مساحة شفرات أقل بحوالي 54%، ومنظر أوسع.</p>
+<p><b>نخسر:</b> الساعة 7 ما يتظلل الشباك كامل. متطلب المقرر تظليل 100% من 7 إلى 11، فالنسخة الأخف <b>ما تحققه</b>.</p>
+</section>
+
+<section>
+<h2>تفاصيل الألمنيوم (تصميم 1.30 م)</h2>
+<ul>
+<li><b>المادة:</b> ألمنيوم 3 مم بطلاء بودرة (مقترح): خفيف ومتين ويعكس الحرارة.</li>
+<li><b>الشفرات:</b> خمس شفرات أفقية، عمق 1.30 م وعرض 2.40 م، المسافة بينها 0.30 م.</li>
+<li><b>الألواح الجانبية:</b> لوحان 1.30 × 1.50 م بسماكة 3 مم، مخرّمة بمثلثات نجدية، وتحمل الشفرات.</li>
+<li><b>التثبيت (مقترح):</b> كتائف في الجدار والألواح الجانبية، مع علّاقة في منتصف البحر.</li>
+</ul>
+</section>
+
+<p class="mut">تصميم الكاسرة: ميار العليان · ضمن مقرر ARC2302 بإشراف د. أسماء رجب. الموقع بمساعدة الذكاء الاصطناعي. الحساب هندسي: خط العرض 26.3°، التوقيت الشمسي، خمس شفرات أفقية كل 0.30 م.</p>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i),R=Math.PI/180,
+M=[["مارس",-0.07],["أبريل",11.6],["يونيو",23.45],["أغسطس",12.3],["سبتمبر",1.06]];
+function vsa(m,h){const p=26.3*R,d=M[m][1]*R,w=15*(h-12)*R;
+return Math.atan2(Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(w),-Math.cos(d)*Math.sin(w))}
+const cov=(D,m,h)=>Math.min(1,D*Math.tan(vsa(m,h))/0.3);
+const pct=c=>c>0.995?100:Math.floor(c*100);
+let T,sc,cam,ren,cv,sun,lv,am,th=.6,ph=1.25,rad=15,tg,lastD;
+function mesh(g,mat,x,y,z){const o=new T.Mesh(g,mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;sc.add(o);return o}
+const box=(w,h,d,c,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c}),x,y,z);
+function init(){
+if(!window.THREE){$("fb").textContent="ما تحمل المجسم، حدثي الصفحة.";return}
+T=THREE;cv=$("hs");sc=new T.Scene();sc.background=new T.Color(0xcfe6f5);
+cam=new T.PerspectiveCamera(40,1,.1,100);tg=new T.Vector3(-1,2.2,0);
+ren=new T.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;
+sc.add(new T.AmbientLight(0xffffff,.55));sun=new T.DirectionalLight(0xfff2d8,.65);sun.castShadow=true;
+const s=sun.shadow;s.mapSize.set(2048,2048);s.bias=-.0004;Object.assign(s.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:50});sc.add(sun);
+box(30,.2,30,0xd8c7a6,0,-.1,0);
+box(9,6,6,0xf1e7d6,0,3,-3);
+box(9.2,.45,6.2,0xe3d5bd,0,6.2,-3);box(9.2,.12,.1,0xcbb99b,0,3.2,.03);
+const win=(x,y,w,h)=>{box(w+.16,h+.16,.04,0x5c5142,x,y,.01);box(w,h,.04,0x8fbfdc,x,y,.03);box(.05,h,.02,0x5c5142,x,y,.06)};
+win(-2,1.65,2,1.5);win(-2,4.55,1.6,1.2);win(2.3,4.55,1.6,1.2);
+box(1.3,2.3,.08,0x7d6a4f,2.3,1.15,.02);box(1.9,.12,.8,0xe3d5bd,2.3,2.55,.4);
+am=new T.MeshLambertMaterial({color:0xfaf6ee});lv=new T.Group();sc.add(lv);
+let px,py,sp;
+cv.onpointerdown=e=>{px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!cv.hasPointerCapture(e.pointerId))return;th-=(e.clientX-px)*.01;ph=Math.min(1.52,Math.max(.4,ph-(e.clientY-py)*.008));px=e.clientX;py=e.clientY;view()};
+$("z").oninput=()=>{rad=22-+$("z").value;view()};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+if(v=="h"){tg.set(-1,2.2,0);th=.6;ph=1.25;rad=15}else{tg.set(-.8,1.65,.6);th=1.45;ph=1.5;rad=4.2}view()});
+addEventListener("resize",view)}
+function view(){if(!ren)return;const w=cv.clientWidth;ren.setSize(w,w*.85,false);cam.aspect=1/.85;cam.updateProjectionMatrix();
+cam.position.set(tg.x+rad*Math.sin(ph)*Math.sin(th),tg.y+rad*Math.cos(ph),tg.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tg);ren.render(sc,cam)}
+function plate(D){const s=new T.Shape();s.moveTo(0,0);s.lineTo(D,0);s.lineTo(D,1.5);s.lineTo(0,1.5);
+const n=Math.max(1,Math.round(D/.26)),m=.035,w=(D-2*m)/n;
+for(let r=0;r<5;r++){const a=r*.3+m,b=r*.3+.3-m;
+const tri=(p,q,t)=>{const h=new T.Path();h.moveTo(p[0],p[1]);h.lineTo(q[0],q[1]);h.lineTo(t[0],t[1]);s.holes.push(h)};
+for(let i=0;i<n;i++){const x=m+i*w;tri([x+.02,a],[x+w-.02,a],[x+w/2,b]);
+if(i<n-1)tri([x+w/2+.02,b],[x+w*1.5-.02,b],[x+w,a])}}
+return new T.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false})}
+function house(D,h,m){if(!ren)return;
+if(D!==lastD){lastD=D;while(lv.children.length){const o=lv.children[0];o.geometry.dispose();lv.remove(o)}
+const add=(g,x,y,z)=>{const o=mesh(g,am,x,y,z);lv.add(o);return o};
+for(let i=1;i<=5;i++)add(new T.BoxGeometry(2.4,.025,D),-2,.9+i*.3,D/2);
+for(const x of[-3.24,-.8]){const o=add(plate(D),x,.9,0);o.rotation.y=-Math.PI/2;o.position.x=x+.04}}
+const p=26.3*R,d=M[m][1]*R,w=15*(h-12)*R;
+sun.position.set(Math.cos(p)*Math.sin(d)-Math.sin(p)*Math.cos(d)*Math.cos(w),Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(w),-Math.cos(d)*Math.sin(w)).multiplyScalar(20);view()}
+function setColor(c){am.color.set(c);view()}
+function draw(){
+const D=+$("d").value,h=+$("h").value,m=+$("m").value,a=vsa(m,h),c=cov(D,m,h);
+house(D,h,m);
+const mm=Math.round(h%1*60);
+$("dv").textContent=D.toFixed(2)+" م";
+$("hv").textContent=Math.floor(h)+":"+String(mm).padStart(2,"0");
+$("mv").textContent="21 "+M[m][0];
+$("pc").textContent=pct(c)+"%";
+$("pc").style.color=c>0.995?"var(--sh)":"var(--sun)";
+$("al").textContent="زاوية الشمس على المقطع "+(a/R).toFixed(1)+"°";
+const k=100,x=90,top=40,sp=30;
+let g=`<rect x="50" y="5" width="40" height="35" fill="var(--line)"/><rect x="50" y="190" width="40" height="55" fill="var(--line)"/>`;
+for(let i=0;i<5;i++){const y=top+i*sp,drop=c*sp,end=x+D*k;
+g+=`<rect x="84" y="${y}" width="6" height="${drop}" fill="var(--sh)"/><rect x="84" y="${y+drop}" width="6" height="${sp-drop}" fill="var(--sun)"/>`;
+const L=55,t=Math.tan(a);
+g+=`<line x1="${end+L}" y1="${y-L*t}" x2="${c<1?x:end}" y2="${c<1?y+D*k*t:y}" stroke="var(--sun)" stroke-width="1.5"/>`;
+g+=`<line x1="${x}" y1="${y}" x2="${end}" y2="${y}" stroke="var(--ink)" stroke-width="3"/>`}
+$("s").innerHTML=g;
+let t="<tr><th></th>"+[7,8,9,10,11].map(v=>`<th>${v}:00</th>`).join("")+"</tr>";
+M.forEach((n,i)=>{t+=`<tr><th>${n[0]}</th>`+[7,8,9,10,11].map(v=>{const q=cov(D,i,v);
+return `<td data-m="${i}" data-h="${v}" style="background:color-mix(in srgb,${q>0.995?"var(--sh)":"var(--sun)"} 35%,transparent)">${pct(q)}%</td>`}).join("")+"</tr>"});
+$("t").innerHTML=t}
+["d","h","m"].forEach(i=>$(i).oninput=draw);
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{$("d").value=b.dataset.d;draw()});
+init();draw();
+</script>
+</body>
+</html>
